@@ -1,0 +1,11 @@
+name = "noisy-bread-9a8d"
+main = "worker.js"
+compatibility_date = "2026-12-11"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "abdual"
+database_id = "Ef28a866-1998-42a9-a42c-acc7388dd94f"
