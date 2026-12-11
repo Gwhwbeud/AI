@@ -95,7 +95,6 @@ async function chat(request, env, ctx) {
   const session = cleanId(body.session) || crypto.randomUUID();
 
   // New messages from the app: either a full OpenAI "messages" array or a single "message".
-    const session = cleanId(body.session) || crypto.randomUUID();
 
   // New messages from the app: either a full OpenAI "messages" array or a single "message".
   let incoming = Array.isArray(body.messages) ? body.messages : [];
