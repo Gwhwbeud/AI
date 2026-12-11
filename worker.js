@@ -95,12 +95,15 @@ async function chat(request, env, ctx) {
   const session = cleanId(body.session) || crypto.randomUUID();
 
   // New messages from the app: either a full OpenAI "messages" array or a single "message".
+    const session = cleanId(body.session) || crypto.randomUUID();
+
+  // New messages from the app: either a full OpenAI "messages" array or a single "message".
   let incoming = Array.isArray(body.messages) ? body.messages : [];
   if (typeof body.message === "string" && body.message.trim()) incoming = [{ role: "user", content: body.message.trim() }];
   if (!incoming.length) return json({ error: "Send 'message' or 'messages'" }, 400);
 
   const system = incoming.filter(m => m.role === "system");
-  const newTurns = incoming.filter(m => m.role !== "system");
+  
 
   // Load saved history for this session, then add the new turns.
   const history = await loadHistory(env, session);
